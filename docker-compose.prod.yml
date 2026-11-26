@@ -1,0 +1,25 @@
+# Override de producción: sin puertos internos expuestos y secretos obligatorios.
+# Uso: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+
+services:
+  postgres:
+    ports: !reset []
+    environment:
+      POSTGRES_USER: ${DB_USER:?DB_USER requerido}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requerido}
+      POSTGRES_DB: ${DB_NAME:?DB_NAME requerido}
+
+  object_storage:
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?S3_ACCESS_KEY requerido}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?S3_SECRET_KEY requerido}
+
+  api:
+    ports: !reset []
+    environment:
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET requerido}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET requerido}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL requerido}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD requerido}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?ALLOWED_ORIGINS requerido}
